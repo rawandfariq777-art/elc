@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>نەوزاد کارەباچی</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1a3a6b;--a:#f0a500;--l:#f5f8ff;--b:#c8d6f0;--t:#1a1a2e;--m:#6b7a99;--r:#e53e3e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Cairo',sans-serif;background:#e8eef8;min-height:100vh;padding-bottom:60px}
+/* HEADER */
+.hdr{background:var(--p);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(26,58,107,.3)}
+.hdr .t1{color:#fff;font-size:18px;font-weight:900}
+.hdr .t2{color:var(--a);font-size:10px;font-weight:600}
+.ico{width:42px;height:42px;background:var(--a);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
+/* CONTAINER */
+.wrap{max-width:480px;margin:0 auto;padding:14px}
+/* CARD */
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(26,58,107,.08)}
+.ctit{font-size:13px;font-weight:700;color:var(--p);border-bottom:2px solid var(--b);padding-bottom:8px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;background:var(--a);border-radius:50%;display:inline-block}
+/* INPUTS */
+.frow{display:flex;gap:10px;margin-bottom:10px}
+.fld{flex:1;display:flex;flex-direction:column;gap:4px}
+label{font-size:11px;font-weight:700;color:var(--m)}
+input{font-family:'Cairo',sans-serif;font-size:15px;font-weight:600;color:var(--t);border:1.5px solid var(--b);border-radius:10px;padding:11px 12px;outline:none;background:var(--l);direction:rtl;width:100%;-webkit-appearance:none;appearance:none}
+input:focus{border-color:var(--p);background:#fff}
+/* ITEM CARD */
+.icard{background:var(--l);border:1.5px solid var(--b);border-radius:12px;padding:12px;margin-bottom:12px}
+.itop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ibadge{background:var(--p);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.idel{background:#fff0f0;border:1.5px solid #fecaca;border-radius:8px;color:var(--r);font-size:16px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;font-family:sans-serif}
+.iname{margin-bottom:8px}
+.iname input{font-size:14px;background:#fff}
+.inums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.inums label{font-size:10px}
+.inums input{padding:9px 6px;font-size:14px;text-align:center}
+.itotal{background:var(--p)!important;color:var(--a)!important;border-color:var(--p)!important;font-weight:900!important;font-size:13px!important}
+/* ADD BUTTON */
+.addbtn{width:100%;padding:16px;background:#fff;border:2.5px dashed var(--p);border-radius:12px;color:var(--p);font-family:'Cairo',sans-serif;font-size:17px;font-weight:900;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;display:block;margin-top:4px}
+/* TOTAL */
+.totbar{background:var(--p);border-radius:14px;padding:16px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.totlbl{color:rgba(255,255,255,.8);font-size:14px;font-weight:700}
+.totcur{color:rgba(255,255,255,.5);font-size:11px}
+.totamt{color:var(--a);font-size:28px;font-weight:900}
+/* BUTTONS */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.btn{padding:14px;border-radius:12px;border:none;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:6px;-webkit-appearance:none}
+.btnp{background:var(--p);color:#fff;grid-column:span 2;font-size:16px;padding:16px}
+.btns{background:#fff;color:var(--p);border:2px solid var(--b)}
+.btnd{background:#fff;color:var(--r);border:2px solid #fecaca}
+/* SAVED */
+.sitem{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e8eef8}
+.sitem:last-child{border-bottom:none}
+.sbtns{display:flex;gap:6px;align-items:center}
+.sbtns button{border:none;border-radius:8px;padding:7px 10px;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation}
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.overlay.on{display:block}
+.modal{background:#fff;border-radius:20px;max-width:440px;margin:0 auto 20px;overflow:hidden}
+/* INVOICE */
+.invwrap{padding:16px;direction:rtl}
+.invhdr{background:var(--p);margin:-16px -16px 12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.cn{color:#fff;font-size:17px;font-weight:900}.ce{color:var(--a);font-size:10px}
+.ct{background:var(--a);color:#fff;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;direction:ltr}
+.invmeta{display:flex;border:1px solid var(--b);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.imc{flex:1;padding:6px 8px;border-left:1px solid var(--b);text-align:center}
+.imc:last-child{border-left:none;flex:2}
+.iml{font-size:9px;color:var(--m);font-weight:600}.imv{font-size:12px;font-weight:700}
+.invtbl{width:100%;border-collapse:collapse;margin-bottom:10px}
+.invtbl th{background:var(--p);color:#fff;font-size:11px;font-weight:700;padding:6px 4px;text-align:center}
+.invtbl td{border-bottom:1px solid var(--b);padding:6px 4px;font-size:12px;font-weight:600;text-align:center}
+.invtbl tr:nth-child(even) td{background:var(--l)}
+.invtot{background:var(--p);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.invtot .tl{color:#fff;font-size:13px;font-weight:700}.invtot .tv{color:var(--a);font-size:20px;font-weight:900}
+.invftr{display:flex;justify-content:space-between;border-top:1px dashed var(--b);padding-top:8px;font-size:10px;color:var(--m);font-weight:600}
+.macts{padding:12px 16px;border-top:1px solid var(--b);display:flex;gap:10px}
+.macts .btn{flex:1}
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--p);color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;font-weight:700;z-index:999;transition:transform .3s;white-space:nowrap;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div><div class="t1">نەوزاد کارەباچی</div><div class="t2">بۆ تۆری کارەبایی خانوو و بالەخانە</div></div>
+  <div class="ico">⚡</div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="ctit"><span class="dot"></span> زانیاری پسووڵە</div>
+    <div class="frow">
+      <div class="fld"><label>بەروار</label><input type="date" id="iDate"></div>
+      <div class="fld"><label>ژمارەی پسووڵە</label><input type="text" id="iNum" placeholder="001"></div>
+    </div>
+    <div class="fld"><label>ناونیشان / کڕیار</label><input type="text" id="iClient" placeholder="ناوی کڕیار..."></div>
+  </div>
+
+  <div class="card">
+    <div class="ctit"><span class="dot"></span> کاڵا و خزمەتگوزارییەکان</div>
+    <div id="iList"></div>
+    <button class="addbtn" id="btnAdd">＋ زیادکردنی کاڵا</button>
+  </div>
+
+  <div class="totbar">
+    <div><div class="totlbl">کۆی گشتی</div><div class="totcur">دینار</div></div>
+    <div class="totamt" id="gTotal">0</div>
+  </div>
+
+  <div class="acts">
+    <button class="btn btnp" id="btnPreview">👁 پیشاندان و چاپکردن</button>
+    <button class="btn btns" id="btnSave">💾 پاشکەوتکردن</button>
+    <button class="btn btnd" id="btnClear">🗑 سڕینەوە</button>
+  </div>
+
+  <div class="card" id="savedSec" style="display:none">
+    <div class="ctit"><span class="dot"></span> پسووڵەی پاشکەوتکراو</div>
+    <div id="savedList"></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal">
+  <div class="modal">
+    <div class="invwrap" id="invContent"></div>
+    <div class="macts">
+      <button class="btn btnp" id="btnPrint">🖨 چاپکردن</button>
+      <button class="btn btns" id="btnClose">داخستن</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var items = [];
+
+  function fmt(n){ return (+n||0).toLocaleString('en-US'); }
+
+  function calcTotal(){
+    var t = items.reduce(function(s,i){ return s+(+i.qty||0)*(+i.price||0); },0);
+    document.getElementById('gTotal').textContent = fmt(t);
+    return t;
+  }
+
+  function toast(msg){
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(function(){ el.classList.remove('show'); }, 2500);
+  }
+
+  function render(){
+    var list = document.getElementById('iList');
+    list.innerHTML = '';
+    for(var i=0; i<items.length; i++){
+      (function(idx){
+        var item = items[idx];
+        var tot = (+item.qty||0)*(+item.price||0);
+
+        var card = document.createElement('div');
+        card.className = 'icard';
+
+        /* top row */
+        var top = document.createElement('div');
+        top.className = 'itop';
+
+        var badge = document.createElement('div');
+        badge.className = 'ibadge';
+        badge.textContent = 'کاڵا '+(idx+1);
+        top.appendChild(badge);
+
+        if(items.length > 1){
+          var del = document.createElement('button');
+          del.className = 'idel';
+          del.type = 'button';
+          del.innerHTML = '&#x2715;';
+          del.onclick = function(e){
+            e.preventDefault();
+            items.splice(idx,1);
+            render();
+          };
+          top.appendChild(del);
+        }
+        card.appendChild(top);
+
+        /* name */
+        var nameWrap = document.createElement('div');
+        nameWrap.className = 'iname';
+        var nameIn = document.createElement('input');
+        nameIn.type = 'text';
+        nameIn.placeholder = 'ناوی کاڵا یان خزمەتگوزاری...';
+        nameIn.value = item.name||'';
+        nameIn.setAttribute('inputmode','text');
+        nameIn.oninput = function(){ items[idx].name = this.value; };
+        nameWrap.appendChild(nameIn);
+        card.appendChild(nameWrap);
+
+        /* nums */
+        var nums = document.createElement('div');
+        nums.className = 'inums';
+
+        /* qty */
+        var qf = document.createElement('div'); qf.className='fld';
+        var ql = document.createElement('label'); ql.textContent='ژمارە'; qf.appendChild(ql);
+        var qi = document.createElement('input');
+        qi.type='number'; qi.placeholder='0'; qi.value=item.qty||'';
+        qi.setAttribute('inputmode','decimal'); qi.min='0';
+        qi.oninput = function(){
+          items[idx].qty = this.value;
+          var t=(+items[idx].qty||0)*(+items[idx].price||0);
+          ti.value=fmt(t); calcTotal();
+        };
+        qf.appendChild(qi); nums.appendChild(qf);
+
+        /* price */
+        var pf = document.createElement('div'); pf.className='fld';
+        var pl = document.createElement('label'); pl.textContent='نرخ (دینار)'; pf.appendChild(pl);
+        var pi = document.createElement('input');
+        pi.type='number'; pi.placeholder='0'; pi.value=item.price||'';
+        pi.setAttribute('inputmode','decimal'); pi.min='0';
+        pi.oninput = function(){
+          items[idx].price = this.value;
+          var t=(+items[idx].qty||0)*(+items[idx].price||0);
+          ti.value=fmt(t); calcTotal();
+        };
+        pf.appendChild(pi); nums.appendChild(pf);
+
+        /* total */
+        var tf = document.createElement('div'); tf.className='fld';
+        var tl = document.createElement('label'); tl.textContent='کۆ'; tf.appendChild(tl);
+        var ti = document.createElement('input');
+        ti.className='itotal'; ti.type='text'; ti.value=fmt(tot); ti.readOnly=true;
+        tf.appendChild(ti); nums.appendChild(tf);
+
+        card.appendChild(nums);
+        list.appendChild(card);
+      })(i);
+    }
+    calcTotal();
+  }
+
+  /* ADD */
+  document.getElementById('btnAdd').addEventListener('click', function(e){
+    e.preventDefault();
+    items.push({name:'',qty:'',price:''});
+    render();
+    setTimeout(function(){
+      var cards = document.querySelectorAll('.icard');
+      if(cards.length){
+        var last = cards[cards.length-1];
+        last.scrollIntoView({behavior:'smooth',block:'center'});
+        var inp = last.querySelector('input[type="text"]');
+        if(inp) inp.focus();
+      }
+    },150);
+  });
+
+  /* PREVIEW */
+  document.getElementById('btnPreview').addEventListener('click', function(){
+    var date=document.getElementById('iDate').value;
+    var num=document.getElementById('iNum').value||'001';
+    var client=document.getElementById('iClient').value||'---';
+    var total=calcTotal();
+    var rows='';
+    var fi=items.filter(function(i){return i.name||i.qty||i.price;});
+    for(var i=0;i<fi.length;i++){
+      var t=(+fi[i].qty||0)*(+fi[i].price||0);
+      rows+='<tr><td>'+(i+1)+'</td><td style="text-align:right;padding-right:8px">'+(fi[i].name||'---')+'</td><td>'+(fi[i].qty||0)+'</td><td>'+fmt(fi[i].price||0)+'</td><td><strong>'+fmt(t)+'</strong></td></tr>';
+    }
+    if(!rows) rows='<tr><td colspan="5" style="text-align:center;padding:14px;color:#999">هیچ کاڵایەک نەزیادکراوە</td></tr>';
+    document.getElementById('invContent').innerHTML =
+      '<div class="invhdr"><div><div class="cn">نەوزاد کارەباچی</div><div class="ce">Nawzad For Electric</div></div><div class="ct">📞 0750 455 5776</div></div>'+
+      '<div class="invmeta"><div class="imc"><div class="iml">ژمارەی پسووڵە</div><div class="imv">#'+num+'</div></div><div class="imc"><div class="iml">بەروار</div><div class="imv">'+(date||'---')+'</div></div><div class="imc"><div class="iml">ناونیشان</div><div class="imv" style="font-size:11px">'+client+'</div></div></div>'+
+      '<table class="invtbl"><thead><tr><th>#</th><th style="text-align:right;padding-right:8px">ناو</th><th>ژمارە</th><th>نرخ</th><th>کۆ</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      '<div class="invtot"><span class="tl">کۆی گشتی</span><span class="tv">'+fmt(total)+' دینار</span></div>'+
+      '<div class="invftr"><span>ئیمزا: ___________</span><span>هەڵەوبەسەرچوون بۆ هەردووڵا دەگەرێتەوە</span></div>';
+    document.getElementById('modal').classList.add('on');
+  });
+
+  /* PRINT */
+  document.getElementById('btnPrint').addEventListener('click', function(){
+    var date=document.getElementById('iDate').value;
+    var num=document.getElementById('iNum').value||'001';
+    var client=document.getElementById('iClient').value||'---';
+    var total=calcTotal();
+    var ROWS=14;
+    var fi=items.filter(function(i){return i.name||i.qty||i.price;});
+    var tr='';
+    for(var i=0;i<fi.length;i++){
+      var t=(+fi[i].qty||0)*(+fi[i].price||0);
+      tr+='<tr><td style="text-align:center">'+fmt(t)+'</td><td style="text-align:right;padding-right:10px">'+(fi[i].name||'')+'</td><td style="text-align:center">'+(fi[i].qty||'')+'</td><td style="text-align:center">'+(i+1)+'</td></tr>';
+    }
+    for(var j=0;j<Math.max(0,ROWS-fi.length);j++)
+      tr+='<tr><td></td><td></td><td></td><td style="text-align:center;color:#bbb">'+(fi.length+j+1)+'</td></tr>';
+    var w=window.open('','_blank');
+    w.document.write('<!DOCTYPE html><html lang="ku" dir="rtl"><head><meta charset="UTF-8"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Cairo,sans-serif;direction:rtl;background:#fff;width:210mm;margin:0 auto;padding:10mm 12mm}@page{size:A4;margin:0}@media print{body{padding:8mm 10mm}}.top{display:flex;align-items:stretch;border:2px solid #1a3a6b;border-radius:10px;overflow:hidden;margin-bottom:6px}.lr{background:#1a3a6b;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;min-width:180px}.kut{font-size:22px;font-weight:900;color:#fff}.kus{font-size:9px;color:#f0a500;line-height:1.5;margin-top:2px;text-align:right}.cb{flex:1;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;border-left:2px solid #1a3a6b}.pb{background:#1a3a6b;color:#fff;font-size:14px;font-weight:900;padding:5px 16px;border-radius:20px;direction:ltr}.pb span{color:#f0a500}.ll{background:#fff;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;min-width:180px;border-left:2px solid #1a3a6b}.ent{font-size:18px;font-weight:900;color:#1a3a6b}.ens{font-size:9px;color:#444;line-height:1.4;margin-top:2px}.mb{display:flex;border:1.5px solid #1a3a6b;border-radius:8px;overflow:hidden;margin-bottom:8px}.mc{flex:1;padding:5px 10px;text-align:center;border-left:1.5px solid #1a3a6b}.mc:last-child{border-left:none;flex:3}.lb{font-size:9px;color:#888;font-weight:700}.vl{font-size:13px;font-weight:900;color:#1a3a6b}table{width:100%;border-collapse:collapse;border:1.5px solid #1a3a6b}thead tr{background:#1a3a6b}thead th{color:#fff;font-size:11px;font-weight:700;padding:7px 6px;text-align:center;border-left:1px solid rgba(255,255,255,.2)}thead th:last-child{border-left:none}tbody tr{border-bottom:1px dashed #c8d6f0}tbody tr:last-child{border-bottom:none}tbody td{font-size:12px;font-weight:600;padding:5px 6px;color:#1a1a2e;border-left:1px dashed #c8d6f0;height:22px}tbody td:last-child{border-left:none}tbody tr:nth-child(even) td{background:#f5f8ff}.tb{background:#1a3a6b;border-radius:8px;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;margin-top:8px;margin-bottom:8px}.tl{color:#fff;font-size:14px;font-weight:700}.tv{color:#f0a500;font-size:24px;font-weight:900}.tc{color:rgba(255,255,255,.6);font-size:11px;margin-right:4px}.ft{display:flex;justify-content:space-between;border-top:1.5px dashed #c8d6f0;padding-top:8px;font-size:11px;color:#888;font-weight:600}</style></head><body><div class="top"><div class="lr"><div class="kut">نەوزاد کارەباچی</div><div class="kus">بۆ بەستانی تۆری کارەبایی خانوو و بالەخانە<br>بەستانی کارەبایی مولیدات<br>لتأسیس کهربائیات المنازل و العمارات</div></div><div class="cb"><div style="font-size:30px;margin-bottom:6px">⚡</div><div class="pb">📞 <span>0750 455 5776</span></div></div><div class="ll"><div class="ent">Nawzad For Electric</div><div class="ens">For Installing Electric Net<br>For Houses, Apartments<br>and Electric Generator</div></div></div><div class="mb"><div class="mc"><div class="lb">ژمارەی پسووڵە</div><div class="vl">#'+num+'</div></div><div class="mc"><div class="lb">بەروار</div><div class="vl">'+(date||'...........')+'</div></div><div class="mc"><div class="lb">ناونیشان / کڕیار</div><div class="vl">'+client+'</div></div></div><table><thead><tr><th style="width:18%">نـرخ (دینار)</th><th style="text-align:right;padding-right:10px">نـــاوەرۆک</th><th style="width:12%">ژمارە</th><th style="width:8%">#</th></tr></thead><tbody>'+tr+'</tbody></table><div class="tb"><span class="tl">کۆی گشتی</span><span><span class="tc">دینار</span><span class="tv">'+fmt(total)+'</span></span></div><div class="ft"><div>هەڵەوبەسەرچوون بۆ هەردووڵا دەگەرێتەوە</div><div>ئیمزا: ___________</div></div><script>window.onload=function(){window.print();}<\/script></body></html>');
+    w.document.close();
+  });
+
+  /* CLOSE */
+  document.getElementById('btnClose').addEventListener('click', function(){
+    document.getElementById('modal').classList.remove('on');
+  });
+  document.getElementById('modal').addEventListener('click', function(e){
+    if(e.target===this) this.classList.remove('on');
+  });
+
+  /* SAVE */
+  document.getElementById('btnSave').addEventListener('click', function(){
+    var date=document.getElementById('iDate').value;
+    var num=document.getElementById('iNum').value||'001';
+    var client=document.getElementById('iClient').value;
+    var total=calcTotal();
+    var saved=JSON.parse(localStorage.getItem('nwzd')||'[]');
+    saved.unshift({num:num,date:date,client:client,total:total,items:JSON.parse(JSON.stringify(items))});
+    localStorage.setItem('nwzd',JSON.stringify(saved.slice(0,20)));
+    toast('✅ پسووڵەکە پاشکەوت کرا');
+    loadSaved();
+  });
+
+  /* CLEAR */
+  document.getElementById('btnClear').addEventListener('click', function(){
+    if(!confirm('دڵنیایت لە سڕینەوەی هەموو زانیارییەکان؟')) return;
+    document.getElementById('iDate').value=new Date().toISOString().split('T')[0];
+    document.getElementById('iNum').value='';
+    document.getElementById('iClient').value='';
+    items=[{name:'',qty:'',price:''}];
+    render();
+  });
+
+  /* SAVED LIST */
+  function loadSaved(){
+    var saved=JSON.parse(localStorage.getItem('nwzd')||'[]');
+    var sec=document.getElementById('savedSec');
+    var list=document.getElementById('savedList');
+    if(!saved.length){sec.style.display='none';return;}
+    sec.style.display='block';
+    var html='';
+    for(var i=0;i<saved.length;i++){
+      html+='<div class="sitem"><div><div style="font-weight:700;font-size:14px">#'+saved[i].num+' — '+(saved[i].client||'بێ ناو')+'</div><div style="font-size:11px;color:#6b7a99">'+(saved[i].date||'')+'</div></div><div class="sbtns"><span style="font-weight:900;color:#1a3a6b;font-size:14px">'+fmt(saved[i].total)+'</span><button style="background:#e8eef8;color:#1a3a6b" onclick="loadInv('+i+')">بارکردن</button><button style="background:#fff0f0;color:#e53e3e" onclick="delInv('+i+')">✕</button></div></div>';
+    }
+    list.innerHTML=html;
+  }
+
+  window.loadInv=function(i){
+    var saved=JSON.parse(localStorage.getItem('nwzd')||'[]');
+    var inv=saved[i];
+    document.getElementById('iDate').value=inv.date||'';
+    document.getElementById('iNum').value=inv.num||'';
+    document.getElementById('iClient').value=inv.client||'';
+    items=inv.items&&inv.items.length?inv.items:[{name:'',qty:'',price:''}];
+    render(); toast('📂 پسووڵەکە بارکرا');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+  window.delInv=function(i){
+    var saved=JSON.parse(localStorage.getItem('nwzd')||'[]');
+    saved.splice(i,1);
+    localStorage.setItem('nwzd',JSON.stringify(saved));
+    loadSaved();
+  };
+
+  /* INIT */
+  document.getElementById('iDate').value=new Date().toISOString().split('T')[0];
+  items=[{name:'',qty:'',price:''}];
+  render();
+  loadSaved();
+})();
+</script>
+</body>
+</html>
